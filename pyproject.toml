@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kestrel-desk-ai"
+version = "0.0.1"
+description = "KestrelDesk AI: a multi-agent IT & HR help desk for Kestrel Cloud"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # LLM + orchestration
+    "openai>=1.40",
+    "langchain>=0.3",
+    "langchain-openai>=0.3",
+    "langgraph>=0.2",
+    "langgraph-checkpoint-sqlite>=2.0",
+    # RAG: dense + sparse + re-ranking
+    "chromadb>=0.5",
+    "langchain-chroma>=0.2",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0",
+    # Ticketing
+    "requests>=2.32",
+    # Config & resilience
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "tenacity>=8.0",
+    # UI
+    "streamlit>=1.38",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

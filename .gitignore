@@ -1,0 +1,22 @@
+#requirements
+/requirements
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Generated data (rebuilt by scripts/ingest_kb.py)
+.chroma/
+*.sqlite
+*.db
+
+# Tooling
+uv.lock
+claude.md
