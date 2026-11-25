@@ -1,0 +1,1007 @@
+{
+  "retrieval": {
+    "answerable_questions": 36,
+    "hit_rate_at_1": 1.0,
+    "hit_rate_at_3": 1.0,
+    "hit_rate_at_5": 1.0,
+    "mrr": 1.0
+  },
+  "escalation_rerank": [
+    {
+      "threshold": 0.01,
+      "accuracy": 0.851,
+      "gaps_caught": "4/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.05,
+      "accuracy": 0.915,
+      "gaps_caught": "7/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.1,
+      "accuracy": 0.915,
+      "gaps_caught": "7/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.915,
+      "gaps_caught": "7/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.957,
+      "gaps_caught": "9/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.957,
+      "gaps_caught": "10/11",
+      "answerable_wrongly_escalated": 1
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.957,
+      "gaps_caught": "10/11",
+      "answerable_wrongly_escalated": 1
+    }
+  ],
+  "escalation_dense": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.83,
+      "gaps_caught": "3/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.83,
+      "gaps_caught": "3/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.83,
+      "gaps_caught": "3/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.872,
+      "gaps_caught": "5/11",
+      "answerable_wrongly_escalated": 0
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.851,
+      "gaps_caught": "7/11",
+      "answerable_wrongly_escalated": 3
+    }
+  ],
+  "average_seconds": 0.91,
+  "questions": [
+    {
+      "id": "it-01",
+      "question": "How do I reset my password?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/password_reset.md"
+      ],
+      "top_sources": [
+        "it/password_reset.md",
+        "it/password_reset.md",
+        "it/password_reset.md",
+        "it/password_reset.md",
+        "it/email_on_mobile.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9998,
+      "best_dense": 0.583,
+      "seconds": 2.47
+    },
+    {
+      "id": "it-02",
+      "question": "I typed my password wrong a few times and now I'm locked out. How long until I can log in again?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/password_reset.md"
+      ],
+      "top_sources": [
+        "it/password_reset.md",
+        "it/vpn.md",
+        "it/password_reset.md",
+        "it/password_reset.md",
+        "it/password_reset.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.8887,
+      "best_dense": 0.574,
+      "seconds": 1.03
+    },
+    {
+      "id": "it-03",
+      "question": "Do I need to connect to the VPN to read my email from home?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/vpn.md"
+      ],
+      "top_sources": [
+        "it/vpn.md",
+        "it/password_reset.md",
+        "it/vpn.md",
+        "it/vpn.md",
+        "it/vpn.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9995,
+      "best_dense": 0.648,
+      "seconds": 1.07
+    },
+    {
+      "id": "it-04",
+      "question": "GlobalProtect keeps saying \"Portal does not exist\". What should I do?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/vpn.md"
+      ],
+      "top_sources": [
+        "it/vpn.md",
+        "it/vpn.md",
+        "it/vpn.md",
+        "it/vpn.md",
+        "it/password_reset.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.906,
+      "best_dense": 0.48,
+      "seconds": 1.06
+    },
+    {
+      "id": "it-05",
+      "question": "I just got an Okta Verify notification that I didn't trigger. What should I do?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/mfa.md"
+      ],
+      "top_sources": [
+        "it/mfa.md",
+        "it/mfa.md",
+        "it/mfa.md",
+        "it/mfa.md",
+        "it/mfa.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9987,
+      "best_dense": 0.614,
+      "seconds": 0.85
+    },
+    {
+      "id": "it-06",
+      "question": "Can I use Google Authenticator instead of Okta Verify?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/mfa.md"
+      ],
+      "top_sources": [
+        "it/mfa.md",
+        "it/mfa.md",
+        "it/mfa.md",
+        "it/email_on_mobile.md",
+        "it/mfa.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9999,
+      "best_dense": 0.606,
+      "seconds": 1.05
+    },
+    {
+      "id": "it-07",
+      "question": "How do I request a software licence?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/software_requests.md"
+      ],
+      "top_sources": [
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9999,
+      "best_dense": 0.7,
+      "seconds": 0.81
+    },
+    {
+      "id": "it-08",
+      "question": "How long does it take to get new software approved if it's not in Software Center?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/software_requests.md"
+      ],
+      "top_sources": [
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md",
+        "it/software_requests.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9796,
+      "best_dense": 0.582,
+      "seconds": 0.91
+    },
+    {
+      "id": "it-09",
+      "question": "A customer is visiting our office tomorrow. How do I get them on the Wi-Fi?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/guest_wifi.md"
+      ],
+      "top_sources": [
+        "it/guest_wifi.md",
+        "it/guest_wifi.md",
+        "it/guest_wifi.md",
+        "it/guest_wifi.md",
+        "it/guest_wifi.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.976,
+      "best_dense": 0.582,
+      "seconds": 1.06
+    },
+    {
+      "id": "it-10",
+      "question": "Can I set up my work email in the iPhone Mail app?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "it/email_on_mobile.md"
+      ],
+      "top_sources": [
+        "it/email_on_mobile.md",
+        "it/email_on_mobile.md",
+        "it/email_on_mobile.md",
+        "it/email_on_mobile.md",
+        "it/email_on_mobile.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9999,
+      "best_dense": 0.67,
+      "seconds": 0.82
+    },
+    {
+      "id": "hr-01",
+      "question": "How many sick leaves do I get per year?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/leave_policy.md"
+      ],
+      "top_sources": [
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9984,
+      "best_dense": 0.671,
+      "seconds": 0.9
+    },
+    {
+      "id": "hr-02",
+      "question": "Can I take casual leave for a whole week to go on a trip?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/leave_policy.md"
+      ],
+      "top_sources": [
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "onboarding/probation.md",
+        "hr/leave_policy.md",
+        "onboarding/probation.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9665,
+      "best_dense": 0.639,
+      "seconds": 0.92
+    },
+    {
+      "id": "hr-03",
+      "question": "How much paternity leave do I get?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/leave_policy.md"
+      ],
+      "top_sources": [
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.7406,
+      "best_dense": 0.597,
+      "seconds": 0.82
+    },
+    {
+      "id": "hr-04",
+      "question": "What is the WFH policy?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/wfh_policy.md"
+      ],
+      "top_sources": [
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9984,
+      "best_dense": 0.595,
+      "seconds": 0.81
+    },
+    {
+      "id": "hr-05",
+      "question": "Does the company pay for my home internet?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/wfh_policy.md",
+        "hr/reimbursement.md"
+      ],
+      "top_sources": [
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md",
+        "hr/wfh_policy.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9984,
+      "best_dense": 0.538,
+      "seconds": 0.82
+    },
+    {
+      "id": "hr-06",
+      "question": "How do I submit a reimbursement?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/reimbursement.md"
+      ],
+      "top_sources": [
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9998,
+      "best_dense": 0.645,
+      "seconds": 0.87
+    },
+    {
+      "id": "hr-07",
+      "question": "What's the maximum I can spend on a hotel per night when travelling to Pune?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/reimbursement.md"
+      ],
+      "top_sources": [
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "payroll/salary_structure.md",
+        "hr/anti_harassment_posh.md",
+        "hr/anti_harassment_posh.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.7173,
+      "best_dense": 0.484,
+      "seconds": 0.88
+    },
+    {
+      "id": "hr-08",
+      "question": "A vendor sent me a Diwali gift hamper worth about Rs 5,000. Can I keep it?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/code_of_conduct.md"
+      ],
+      "top_sources": [
+        "hr/code_of_conduct.md",
+        "hr/code_of_conduct.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "onboarding/benefits_insurance.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9909,
+      "best_dense": 0.488,
+      "seconds": 0.87
+    },
+    {
+      "id": "hr-09",
+      "question": "How do I report sexual harassment at work?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/anti_harassment_posh.md"
+      ],
+      "top_sources": [
+        "hr/anti_harassment_posh.md",
+        "hr/code_of_conduct.md",
+        "hr/anti_harassment_posh.md",
+        "hr/anti_harassment_posh.md",
+        "hr/anti_harassment_posh.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9832,
+      "best_dense": 0.621,
+      "seconds": 0.77
+    },
+    {
+      "id": "hr-10",
+      "question": "I joined in February. Will I get a performance rating this year?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/performance_review.md"
+      ],
+      "top_sources": [
+        "hr/performance_review.md",
+        "hr/performance_review.md",
+        "hr/performance_review.md",
+        "hr/performance_review.md",
+        "payroll/salary_structure.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9988,
+      "best_dense": 0.619,
+      "seconds": 0.85
+    },
+    {
+      "id": "hr-11",
+      "question": "How often are promotions decided?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "hr/performance_review.md"
+      ],
+      "top_sources": [
+        "hr/performance_review.md",
+        "hr/performance_review.md",
+        "hr/performance_review.md",
+        "payroll/esop_vesting.md",
+        "payroll/salary_structure.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9877,
+      "best_dense": 0.527,
+      "seconds": 0.75
+    },
+    {
+      "id": "onb-01",
+      "question": "What do I do on my first day?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/day_one_checklist.md"
+      ],
+      "top_sources": [
+        "onboarding/day_one_checklist.md",
+        "onboarding/it_equipment.md",
+        "onboarding/day_one_checklist.md",
+        "payroll/payday_schedule.md",
+        "onboarding/day_one_checklist.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9991,
+      "best_dense": 0.618,
+      "seconds": 0.75
+    },
+    {
+      "id": "onb-02",
+      "question": "When do I get my laptop?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/it_equipment.md"
+      ],
+      "top_sources": [
+        "onboarding/it_equipment.md",
+        "onboarding/it_equipment.md",
+        "onboarding/it_equipment.md",
+        "onboarding/it_equipment.md",
+        "onboarding/day_one_checklist.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9988,
+      "best_dense": 0.579,
+      "seconds": 0.8
+    },
+    {
+      "id": "onb-03",
+      "question": "How do I enrol in health insurance?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/benefits_insurance.md"
+      ],
+      "top_sources": [
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9998,
+      "best_dense": 0.641,
+      "seconds": 0.8
+    },
+    {
+      "id": "onb-04",
+      "question": "Can I add my parents to my health insurance, and how much does it cost?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/benefits_insurance.md"
+      ],
+      "top_sources": [
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md",
+        "onboarding/benefits_insurance.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9995,
+      "best_dense": 0.583,
+      "seconds": 0.85
+    },
+    {
+      "id": "onb-05",
+      "question": "How long is the probation period?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/probation.md"
+      ],
+      "top_sources": [
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "onboarding/probation.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9996,
+      "best_dense": 0.68,
+      "seconds": 0.74
+    },
+    {
+      "id": "onb-06",
+      "question": "If I resign while I'm still on probation, how much notice do I have to give?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/probation.md"
+      ],
+      "top_sources": [
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "payroll/esop_vesting.md",
+        "hr/leave_policy.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9048,
+      "best_dense": 0.576,
+      "seconds": 0.88
+    },
+    {
+      "id": "onb-07",
+      "question": "How long does the buddy programme last?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "onboarding/buddy_programme.md"
+      ],
+      "top_sources": [
+        "onboarding/buddy_programme.md",
+        "onboarding/buddy_programme.md",
+        "onboarding/buddy_programme.md",
+        "onboarding/buddy_programme.md",
+        "onboarding/buddy_programme.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9998,
+      "best_dense": 0.728,
+      "seconds": 0.81
+    },
+    {
+      "id": "pay-01",
+      "question": "When is payday?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/payday_schedule.md"
+      ],
+      "top_sources": [
+        "payroll/payday_schedule.md",
+        "payroll/payday_schedule.md",
+        "payroll/payday_schedule.md",
+        "payroll/payday_schedule.md",
+        "payroll/payday_schedule.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9985,
+      "best_dense": 0.624,
+      "seconds": 0.72
+    },
+    {
+      "id": "pay-02",
+      "question": "I'm joining on 24 June. When will I get my first salary?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/payday_schedule.md"
+      ],
+      "top_sources": [
+        "payroll/payday_schedule.md",
+        "payroll/payday_schedule.md",
+        "hr/performance_review.md",
+        "onboarding/day_one_checklist.md",
+        "onboarding/day_one_checklist.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9994,
+      "best_dense": 0.738,
+      "seconds": 0.67
+    },
+    {
+      "id": "pay-03",
+      "question": "How do I submit my tax declaration?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/tax_declaration.md"
+      ],
+      "top_sources": [
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9995,
+      "best_dense": 0.625,
+      "seconds": 0.85
+    },
+    {
+      "id": "pay-04",
+      "question": "Can I claim HRA if I choose the new tax regime?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/tax_declaration.md"
+      ],
+      "top_sources": [
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md",
+        "payroll/tax_declaration.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9996,
+      "best_dense": 0.641,
+      "seconds": 0.83
+    },
+    {
+      "id": "pay-05",
+      "question": "My annual fixed pay is Rs 18,00,000. What will my monthly basic salary be?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/salary_structure.md"
+      ],
+      "top_sources": [
+        "payroll/salary_structure.md",
+        "payroll/salary_structure.md",
+        "onboarding/benefits_insurance.md",
+        "payroll/salary_structure.md",
+        "payroll/salary_structure.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9933,
+      "best_dense": 0.627,
+      "seconds": 0.77
+    },
+    {
+      "id": "pay-06",
+      "question": "How does vesting work?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/esop_vesting.md"
+      ],
+      "top_sources": [
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9985,
+      "best_dense": 0.663,
+      "seconds": 0.85
+    },
+    {
+      "id": "pay-07",
+      "question": "What happens to my unvested stock options if I resign?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "payroll/esop_vesting.md"
+      ],
+      "top_sources": [
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.9954,
+      "best_dense": 0.697,
+      "seconds": 1.21
+    },
+    {
+      "id": "gen-01",
+      "question": "What's the phone extension for the IT helpdesk?",
+      "answerable": true,
+      "gap_type": null,
+      "expected_sources": [
+        "company_overview.md"
+      ],
+      "top_sources": [
+        "company_overview.md",
+        "it/password_reset.md",
+        "it/mfa.md",
+        "it/vpn.md",
+        "it/vpn.md"
+      ],
+      "found_at": 1,
+      "best_rerank": 0.3114,
+      "best_dense": 0.554,
+      "seconds": 0.98
+    },
+    {
+      "id": "gap-01",
+      "question": "My monitor has been flickering for two days. How do I fix it?",
+      "answerable": false,
+      "gap_type": "missing_topic",
+      "expected_sources": [],
+      "top_sources": [
+        "it/password_reset.md",
+        "it/vpn.md",
+        "it/email_on_mobile.md",
+        "it/vpn.md",
+        "it/mfa.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0001,
+      "best_dense": 0.191,
+      "seconds": 0.99
+    },
+    {
+      "id": "gap-02",
+      "question": "The printer on the 4th floor keeps jamming. What should I do?",
+      "answerable": false,
+      "gap_type": "missing_topic",
+      "expected_sources": [],
+      "top_sources": [
+        "it/guest_wifi.md",
+        "company_overview.md",
+        "it/password_reset.md",
+        "it/mfa.md",
+        "it/password_reset.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0003,
+      "best_dense": 0.218,
+      "seconds": 0.82
+    },
+    {
+      "id": "gap-03",
+      "question": "Is there car parking available at the Bengaluru office?",
+      "answerable": false,
+      "gap_type": "missing_topic",
+      "expected_sources": [],
+      "top_sources": [
+        "company_overview.md",
+        "it/guest_wifi.md",
+        "hr/wfh_policy.md",
+        "onboarding/day_one_checklist.md",
+        "it/guest_wifi.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0013,
+      "best_dense": 0.427,
+      "seconds": 0.84
+    },
+    {
+      "id": "gap-04",
+      "question": "What's on the cafeteria menu today?",
+      "answerable": false,
+      "gap_type": "missing_topic",
+      "expected_sources": [],
+      "top_sources": [
+        "onboarding/day_one_checklist.md",
+        "it/vpn.md",
+        "onboarding/day_one_checklist.md",
+        "hr/reimbursement.md",
+        "it/vpn.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0,
+      "best_dense": 0.212,
+      "seconds": 0.83
+    },
+    {
+      "id": "gap-05",
+      "question": "Does Kestrel Cloud offer a gym membership or wellness allowance?",
+      "answerable": false,
+      "gap_type": "missing_topic",
+      "expected_sources": [],
+      "top_sources": [
+        "hr/reimbursement.md",
+        "hr/wfh_policy.md",
+        "onboarding/benefits_insurance.md",
+        "payroll/esop_vesting.md",
+        "company_overview.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.2646,
+      "best_dense": 0.584,
+      "seconds": 0.73
+    },
+    {
+      "id": "gap-06",
+      "question": "Is there a sabbatical policy? I'd like to take 3 months off.",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "hr/leave_policy.md",
+        "onboarding/probation.md",
+        "onboarding/probation.md",
+        "hr/leave_policy.md",
+        "hr/leave_policy.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.014,
+      "best_dense": 0.52,
+      "seconds": 0.82
+    },
+    {
+      "id": "gap-07",
+      "question": "Can I use the VPN while I'm travelling abroad?",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "it/vpn.md",
+        "it/vpn.md",
+        "it/password_reset.md",
+        "it/mfa.md",
+        "it/guest_wifi.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.3191,
+      "best_dense": 0.496,
+      "seconds": 1.03
+    },
+    {
+      "id": "gap-08",
+      "question": "Will the company pay my relocation costs if I move from Pune to Bengaluru?",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "hr/reimbursement.md",
+        "company_overview.md",
+        "onboarding/day_one_checklist.md",
+        "hr/wfh_policy.md",
+        "hr/anti_harassment_posh.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0322,
+      "best_dense": 0.509,
+      "seconds": 0.93
+    },
+    {
+      "id": "gap-09",
+      "question": "What happens to my ESOPs if Kestrel Cloud gets acquired?",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md",
+        "payroll/esop_vesting.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.9747,
+      "best_dense": 0.706,
+      "seconds": 0.9
+    },
+    {
+      "id": "gap-10",
+      "question": "How much is the employee referral bonus?",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "payroll/salary_structure.md",
+        "onboarding/probation.md",
+        "payroll/salary_structure.md",
+        "onboarding/benefits_insurance.md",
+        "hr/reimbursement.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.246,
+      "best_dense": 0.406,
+      "seconds": 0.82
+    },
+    {
+      "id": "gap-11",
+      "question": "What's the reimbursement limit for an international flight to a customer in Singapore?",
+      "answerable": false,
+      "gap_type": "near_miss",
+      "expected_sources": [],
+      "top_sources": [
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md",
+        "hr/reimbursement.md"
+      ],
+      "found_at": 0,
+      "best_rerank": 0.0158,
+      "best_dense": 0.46,
+      "seconds": 0.95
+    }
+  ]
+}

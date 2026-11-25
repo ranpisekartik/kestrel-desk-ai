@@ -164,7 +164,37 @@ The documents mix three kinds of content, so the agent is tested on more than lo
 
 The test set was written **before** any retrieval code, so the pipeline is tuned against it rather than the other way round.
 
-*Results (retrieval hit rate, escalation precision/recall, faithfulness, answer relevance): TBD.*
+Run the evaluation with `python scripts/run_eval.py`. Detailed per-question results are saved to [`data/eval/last_run.json`](data/eval/last_run.json).
+
+### Retrieval (hybrid search + re-ranker, 36 answerable questions)
+
+| Metric | Result |
+|---|---|
+| Hit rate @1 (expected document ranked first) | 1.00 |
+| Hit rate @5 | 1.00 |
+| MRR | 1.00 |
+| Average time per question | 0.9 s |
+
+The questions were written by the same author as the documents, so they're easier than real employee questions. The escalation results below are the more informative test.
+
+### Escalation: re-ranker score vs dense similarity
+
+The agent escalates when the best score is below a threshold. **Accuracy** counts a decision as correct when an answerable question is answered or an unanswerable question is escalated.
+
+| Signal | Best threshold | Accuracy | Gaps caught | Answerable wrongly escalated |
+|---|---|---|---|---|
+| **Re-ranker score** | 0.3 | **95.7%** | 9 / 11 | 0 |
+| Dense similarity | 0.45 | 87.2% | 5 / 11 | 0 |
+
+The re-ranker score separates answerable questions from gaps much better than the dense similarity. The dense similarity measures "similar topic", so near misses like a sabbatical question still score high against the leave policy.
+
+**The two gaps the threshold misses:**
+- *"Can I use the VPN while travelling abroad?"*, which scored 0.32;
+- *"What happens to my ESOPs if Kestrel Cloud is acquired?"*, which scored 0.97, because the ESOP document mentions acquisitions.
+
+Both are near misses. They're the reason for the third escalation layer, where the LLM's structured output marks a question `answerable: false` when the retrieved text doesn't actually contain the answer.
+
+*Answer-quality metrics (faithfulness, answer relevance): TBD.*
 
 ## Sample conversations
 
