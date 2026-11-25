@@ -36,12 +36,15 @@ COLLECTION_NAME = "kestrel_kb"
 EMBEDDING_BATCH_SIZE = 100
 
 
-def embed_texts(texts):
+def embed_texts(texts, show_progress=False):
     """
     Send a list of texts to OpenAI and get back one embedding per text.
 
     The texts are sent in batches of EMBEDDING_BATCH_SIZE, so we make
     a few big requests instead of one request per text.
+
+    show_progress=True prints a line for every batch (useful when ingesting,
+    but too noisy when we embed one question for a search).
     """
     settings = get_settings()
 
@@ -55,7 +58,8 @@ def embed_texts(texts):
         end = start + EMBEDDING_BATCH_SIZE
         batch = texts[start:end]
 
-        print("  Embedding texts", start + 1, "to", start + len(batch), "...")
+        if show_progress:
+            print("  Embedding texts", start + 1, "to", start + len(batch), "...")
         response = client.embeddings.create(
             model=settings.embedding_model,
             input=batch,
@@ -162,7 +166,7 @@ def build_index():
     texts = []
     for chunk in chunks:
         texts.append(chunk["text"])
-    embeddings = embed_texts(texts)
+    embeddings = embed_texts(texts, show_progress=True)
     print("  Got", len(embeddings), "embeddings, each with", len(embeddings[0]), "numbers.")
 
     print("Step 4: storing everything in Chroma at", CHROMA_FOLDER)
