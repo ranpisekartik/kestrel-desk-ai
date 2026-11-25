@@ -132,11 +132,39 @@ streamlit run app/streamlit_app.py
 
 ## Knowledge base
 
-*TBD*. This section will cover the documents, the chunking strategy and why it was chosen, and the topics deliberately left out to test escalation (for example, a flickering monitor or office parking).
+The knowledge base is a set of **synthetic policy documents** written for Kestrel Cloud, a fictional company. They are written as Markdown files, one per policy area, in [`data/kb/`](data/kb/). Writing them from scratch rather than importing public Q&A datasets keeps every fact consistent across documents. For example, the ₹1,500 internet allowance is the same in the WFH and reimbursement policies, so retrieval never returns two chunks that contradict each other.
+
+| Domain | Documents | Sections | Topics |
+|---|---|---|---|
+| `general` | 1 | 4 | Company overview, support contacts, internal systems |
+| `it` | 6 | 38 | Password reset, VPN, MFA, software requests, Wi-Fi and guest access, email on mobile |
+| `hr` | 6 | 46 | Leave, hybrid/WFH, reimbursement, code of conduct, POSH, performance reviews |
+| `onboarding` | 5 | 30 | Day-one checklist, IT equipment, insurance and benefits, buddy programme, probation |
+| `payroll` | 4 | 25 | Payday and payslips, tax declaration, salary structure, ESOP vesting |
+| **Total** | **22** | **143** | |
+
+Each file starts with a metadata header (`title`, `domain`, `owner`, `last_updated`), followed by `##` sections. Each section is written to make sense on its own when retrieved. The `domain` field is stored with every chunk, so the IT and HR sub-agents can each search their own documents.
+
+The documents mix three kinds of content, so the agent is tested on more than looking up facts:
+- **facts:** "10 sick days per year";
+- **procedures:** numbered steps, for example how to reset a password;
+- **policy rules the agent must apply:** "casual leave is limited to 3 consecutive days", "employees who joined after 31 December are reviewed in the next cycle".
+
+**Deliberate gaps.** Some topics are intentionally missing so that escalation can be tested. Examples include a flickering monitor, office parking, a sabbatical policy and relocation costs. They are documented in [`data/eval/gaps.md`](data/eval/gaps.md), which is kept outside `data/kb/` so the list itself is never indexed. There are two kinds of gap:
+- **missing topics**, which should be caught by the retrieval-score threshold;
+- **near misses**, where a related document exists but doesn't contain the answer, which should be caught by the LLM's `answerable: false` check.
+
+*Chunking strategy: TBD (Phase 3).*
 
 ## Evaluation
 
-*TBD*. This section will report retrieval hit rate, escalation precision and recall, and faithfulness and answer-relevance metrics.
+[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) holds **47 test questions**:
+- **36 answerable questions:** 14 factual, 10 procedural and 12 that require applying a policy. Each has its expected source document and a reference answer.
+- **11 unanswerable questions:** 5 missing topics and 6 near misses.
+
+The test set was written **before** any retrieval code, so the pipeline is tuned against it rather than the other way round.
+
+*Results (retrieval hit rate, escalation precision/recall, faithfulness, answer relevance): TBD.*
 
 ## Sample conversations
 
