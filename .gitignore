@@ -20,3 +20,6 @@ build/
 # Tooling
 uv.lock
 claude.md
+
+# Personal learning notes (one per package, not part of the submission)
+LEARNING_NOTES.md
