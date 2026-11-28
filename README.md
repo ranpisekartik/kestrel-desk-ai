@@ -8,40 +8,87 @@ It acts as first-line support for employees and handles three kinds of request:
 2. **Escalate to a ticket.** When the agent isn't confident it can answer, it offers to raise a **Jira** ticket. It collects the employee's email, a summary, a description, a category and a priority, and asks for explicit confirmation before creating anything.
 3. **Check ticket status.** It looks up an employee's tickets by email and reports each ticket's status and the support team's latest comments.
 
-> **Status:** 🚧 In development (Interview Kickstart, Applied Agentic AI capstone). Sections marked *TBD* are filled in as each phase is completed.
+> **Status:** Interview Kickstart, Applied Agentic AI capstone. Sections marked *TBD* are still being written.
 
 ---
 
 ## Architecture
 
+### Agent graph (LangGraph)
+
+Every message goes through one LangGraph graph. A **router** reads the message and decides where it goes. Nodes marked *(interrupt)* pause the graph to ask the employee something. The next message then resumes the graph at that point. A checkpointer saves the state after every step under one `thread_id` per chat session, so the agent remembers the conversation, the employee's email and any open ticket offer between turns.
+
 ```mermaid
 flowchart TD
-    U[Employee] --> UI[Streamlit / CLI]
-    UI --> G[LangGraph app<br/>session memory via checkpointer]
-    G --> R{Supervisor / Router<br/>intent + domain}
-    R -->|IT question| IT[IT Agent]
-    R -->|HR question| HR[HR Agent]
-    R -->|raise ticket| T[Ticket Agent]
-    R -->|ticket status| S[Status Agent]
-    R -->|greeting / out of scope| C[Small-talk handler]
-    IT --> RET[Hybrid Retriever<br/>Chroma dense + BM25 → RRF → re-ranker]
-    HR --> RET
-    RET --> KB[(Knowledge base<br/>data/kb/*.md)]
-    IT -->|low confidence| T
-    HR -->|low confidence| T
-    T -->|human-in-the-loop confirm| J[(Jira Cloud)]
-    S --> J
+    U([Employee]) --> UI["CLI<br/>app/cli.py"]
+    UI --> CHAT["chat.py<br/>one thread_id per session"]
+    CHAT --> R
+
+    subgraph G["LangGraph graph (state saved by a MemorySaver checkpointer)"]
+        R{"router<br/>LLM structured output:<br/>intents + IT / HR question"}
+        R -->|"IT question (Send)"| KBI["kb_agent: IT<br/>searches it + general"]
+        R -->|"HR question (Send)"| KBH["kb_agent: HR<br/>searches hr, onboarding,<br/>payroll + general"]
+        R -->|"greeting / out of scope"| ST["smalltalk"]
+        R -->|"raise a ticket /<br/>accept ticket offer"| TA["ticket_agent<br/>LLM calls the<br/>create_support_ticket tool"]
+        R -->|"ticket status"| SA["status_agent"]
+        R -->|"decline offer"| RESP
+
+        TA -->|no email yet| EE["ensure_email<br/>(interrupt)"]
+        TA --> CT["confirm_ticket<br/>(interrupt)<br/>yes / no / change"]
+        EE --> CT
+        CT -->|"change requested"| TA
+        SA -->|no email yet| EE
+        EE --> SA
+        SA -->|"several tickets"| CH["choose_ticket<br/>(interrupt)"]
+
+        KBI --> RESP["responder<br/>combines answers,<br/>adds ticket offer"]
+        KBH --> RESP
+        ST --> RESP
+        CT --> RESP
+        SA --> RESP
+        CH --> RESP
+    end
+
+    KBI --> RAG
+    KBH --> RAG
+    RAG["RAG pipeline<br/>(see below)"] --> KB[("data/kb/*.md<br/>Chroma + BM25 index")]
+    CT -->|"create issue<br/>only after 'yes'"| J[("Jira Cloud<br/>REST API v3")]
+    SA -->|"search by<br/>requester label"| J
+    CH -->|"details +<br/>latest comments"| J
+```
+
+How the main parts of the graph work:
+
+- **IT and HR sub-agents.** A question like *"How do I set up the VPN and how many sick days do I get?"* is split by the router into an IT part and an HR part. LangGraph's `Send` runs both `kb_agent`s **in parallel**, each searching only its own domains. The responder then labels the two answers **IT:** and **HR:**.
+- **Ticket creation as a tool call.** `ticket_agent` gives the LLM the `create_support_ticket(summary, description, category, priority)` tool, and the LLM fills it in from the conversation. The tool is never run directly. Its arguments become a **draft**, which `confirm_ticket` shows to the employee. Jira is only called after an explicit "yes". The employee's email is never an LLM argument. It comes from the state, so the model can't invent or change it.
+- **Ticket ownership.** Every ticket gets a `requester_<email>` label. The status agent only searches by that label, so employees only ever see their own tickets.
+
+### Retrieval and escalation (RAG pipeline)
+
+```mermaid
+flowchart LR
+    Q["Question +<br/>domain filter"] --> D["Dense search<br/>Chroma, text-embedding-3-small,<br/>cosine · top 20"]
+    Q --> S["Keyword search<br/>BM25 · top 20"]
+    D --> F["Reciprocal Rank<br/>Fusion (k = 60)<br/>· top 10"]
+    S --> F
+    F --> X["Cross-encoder re-ranker<br/>ms-marco-MiniLM-L-6-v2<br/>· top 5"]
+    X --> C1{"(a) any results?<br/>(b) best score ≥ 0.3?"}
+    C1 -->|no| E["Escalate:<br/>offer a Jira ticket"]
+    C1 -->|yes| L["gpt-4o-mini<br/>strict JSON schema:<br/>answerable, answer, citations"]
+    L --> C2{"(c) answerable<br/>and valid citation?"}
+    C2 -->|no| E
+    C2 -->|yes| A["Answer + sources"]
 ```
 
 ### Escalation logic
 
 A question is escalated when **any** of these is true:
 
-1. Retrieval returns no relevant chunks.
-2. The best re-ranker score is below a threshold tuned on the evaluation set.
-3. The LLM's structured output marks the question as `answerable: false`.
+1. Retrieval returns no chunks.
+2. The best re-ranker score is below **0.3**. This threshold was chosen on the evaluation set (see [Evaluation](#evaluation)).
+3. The LLM's structured output marks the question `answerable: false`, or it answers without citing a document it was actually given.
 
-Tickets are **never** created silently. The agent always shows a summary of the ticket and waits for the employee to confirm.
+Tickets are **never** created silently. The agent always shows a summary of the ticket and waits for the employee to confirm. The employee can also ask for changes, up to 3 times, or cancel.
 
 ---
 
@@ -49,29 +96,54 @@ Tickets are **never** created silently. The agent always shows a summary of the 
 
 | Component | Choice |
 |---|---|
-| Language | Python 3.11+ |
-| LLM | OpenAI `gpt-4o-mini` |
+| Language | Python 3.11+ (developed on 3.12) |
+| LLM | OpenAI `gpt-4o-mini`, with `gpt-4.1-mini` as the fallback model |
 | Embeddings | OpenAI `text-embedding-3-small` |
-| Orchestration | LangGraph (supervisor + specialised sub-agents) |
-| Vector store | ChromaDB (dense) + BM25 (sparse), hybrid with re-ranking |
-| Ticketing | Jira Cloud REST API |
-| UI | Streamlit (plus a CLI) |
+| Orchestration | LangGraph: router, parallel IT and HR sub-agents, `interrupt()` for human-in-the-loop, MemorySaver checkpointer |
+| Retrieval | ChromaDB (dense) + BM25 (`rank_bm25`), fused with RRF, re-ranked by a cross-encoder (`sentence-transformers`) |
+| Ticketing | Jira Cloud REST API v3 (`requests`, retries with `tenacity`) |
+| Config | `pydantic-settings`, with secrets read from `.env` |
+| UI | Command-line chat (Streamlit web UI: *TBD*) |
 | Testing | pytest |
+
+**Hardware:** everything runs on a normal laptop CPU, with no GPU needed. The LLM and embeddings are OpenAI API calls. The only local model is the re-ranker, about 90 MB, downloaded automatically from Hugging Face on the first run. After that it loads from the local cache.
 
 ---
 
-## Project structure (planned)
+## Project structure
 
 ```
 kestrel-desk-ai/
 ├── data/
-│   ├── kb/            # Knowledge-base markdown files (IT, HR, onboarding, payroll)
-│   └── eval/          # Golden Q&A set for evaluation
-├── src/kestreldesk/   # Application package (config, rag, tickets, agents, graph)
-├── app/               # Streamlit and CLI entry points
-├── scripts/           # ingest_kb.py, seed_jira.py, run_eval.py
-├── tests/
-├── docs/              # Architecture notes
+│   ├── kb/                  # Knowledge base: 22 Markdown docs (general, it, hr, onboarding, payroll)
+│   └── eval/                # golden_qa.jsonl (51 test questions), gaps.md, last_run.json
+├── src/kestreldesk/
+│   ├── config.py            # Settings loaded from .env (pydantic-settings)
+│   ├── rag/
+│   │   ├── chunking.py      # Markdown → one chunk per "##" section
+│   │   ├── indexing.py      # Embeddings + Chroma index
+│   │   ├── keyword_search.py# BM25 index
+│   │   ├── hybrid_search.py # Dense + BM25 → Reciprocal Rank Fusion
+│   │   ├── reranker.py      # Cross-encoder re-ranking
+│   │   └── answerer.py      # Grounded answer or escalate (3 layers)
+│   ├── tickets/
+│   │   └── jira_client.py   # Create / search / read Jira tickets
+│   └── agents/
+│       ├── state.py         # Graph state + router output schema
+│       ├── llm.py           # Chat model, structured output, tool calling, fallback
+│       ├── tools.py         # create_support_ticket tool
+│       ├── helpers.py       # Email / yes-no / ticket-choice parsing, formatting
+│       ├── nodes.py         # router, kb_agent, ticket_agent, status_agent, ...
+│       ├── graph.py         # Builds the LangGraph graph
+│       └── chat.py          # new_session() / send_message(): used by the UIs
+├── app/
+│   └── cli.py               # Command-line chat
+├── scripts/
+│   ├── ingest_kb.py         # Build the Chroma + BM25 indexes
+│   ├── seed_jira.py         # Create demo tickets in Jira
+│   └── run_eval.py          # Retrieval + escalation evaluation
+├── tests/                   # pytest (APIs are faked; live tests are optional)
+├── .env.example
 ├── pyproject.toml
 └── README.md
 ```
@@ -115,17 +187,78 @@ Copy `.env.example` to `.env` and fill in the values. Secrets are only ever read
 
 ## Usage
 
-*TBD*: run commands will be added as each component is built.
+Run all commands from the project folder, with the virtual environment activated.
+
+> **Windows tip:** the knowledge base contains `₹` and `→`. If the Windows console shows a `UnicodeEncodeError`, add `-X utf8` after `python`, for example `python -X utf8 app/cli.py`.
+
+### 1. Build the knowledge-base index (once, and again after editing `data/kb/`)
 
 ```bash
-# 1. Build the knowledge-base index
 python scripts/ingest_kb.py
+```
 
-# 2. (Optional) Pre-populate Jira with sample tickets
+This chunks the 22 documents into 143 sections, embeds them with OpenAI and saves two things in `.chroma/`:
+- the Chroma vector index;
+- the chunks, as `chunks.jsonl`. The BM25 keyword index is built from this file when the agent starts, which takes well under a second.
+
+The folder is git-ignored and can be rebuilt at any time. The embedding cost is well under $0.01.
+
+### 2. (Optional) Create demo tickets in Jira
+
+```bash
 python scripts/seed_jira.py
+```
 
-# 3. Run the chat UI
-streamlit run app/streamlit_app.py
+This creates three demo tickets, so the status flow has something to show:
+
+| Requester | Ticket | Status |
+|---|---|---|
+| `jane.doe@kestrelcloud.com` | Monitor flickering | In Progress, with a comment |
+| `jane.doe@kestrelcloud.com` | VPN disconnects | Done, with 2 comments |
+| `arjun.mehta@kestrelcloud.com` | Payslip missing (HR) | Backlog |
+
+The script is safe to run again, because it skips tickets that already exist. Any other email address has no tickets, which shows the "no tickets found" case.
+
+### 3. Chat with the agent
+
+```bash
+python app/cli.py
+```
+
+Type `quit` to exit. Questions to try:
+
+| Flow | Try typing |
+|---|---|
+| Knowledge-base answer | `How do I reset my password?` · `How many sick leaves do I get?` |
+| IT + HR in one message | `How do I connect to the VPN and when is payday?` |
+| Escalation → ticket | `My monitor keeps flickering`, then `yes`, give an email, then `yes` to confirm |
+| Ticket status | `What's the status of my tickets?`, then `jane.doe@kestrelcloud.com` |
+| Out of scope | `What's the weather like?` |
+
+### 4. Run the evaluation
+
+```bash
+python scripts/run_eval.py
+```
+
+This prints retrieval metrics, a threshold sweep and the full three-layer decision on the 51 golden questions, and saves the details to `data/eval/last_run.json`. It calls OpenAI once per answerable-looking question, which costs a few cents.
+
+### 5. Run the tests
+
+```bash
+python -m pytest
+```
+
+The default test run fakes the OpenAI and Jira calls, so it needs no API keys and creates no tickets. Two optional groups call the real services:
+
+```bash
+# PowerShell
+$env:RUN_API_TESTS = "1"; python -m pytest     # also run the tests that call OpenAI
+$env:RUN_JIRA_TESTS = "1"; python -m pytest    # also run the read-only tests against the real Jira
+
+# macOS / Linux
+RUN_API_TESTS=1 python -m pytest
+RUN_JIRA_TESTS=1 python -m pytest
 ```
 
 ---
@@ -154,7 +287,36 @@ The documents mix three kinds of content, so the agent is tested on more than lo
 - **missing topics**, which should be caught by the retrieval-score threshold;
 - **near misses**, where a related document exists but doesn't contain the answer, which should be caught by the LLM's `answerable: false` check.
 
-*Chunking strategy: TBD (Phase 3).*
+### Chunking strategy
+
+**Rule: one chunk = one `##` section, with the document title added in front.** For example:
+
+```
+Password Reset and Account Unlock > If your account is locked
+
+Your account locks for **30 minutes** after **5 wrong password attempts** in a row. ...
+```
+
+| | Result |
+|---|---|
+| Chunks | 143 (one per section) |
+| Size | 50–320 tokens, 149 on average |
+| Overlap | none |
+| Long sections | split at paragraph breaks above 500 tokens; no current section is that long |
+| Metadata per chunk | `id` (`it/password_reset.md#if-your-account-is-locked`), `source`, `domain`, `title`, `section` |
+
+**Why this strategy:**
+
+1. **A section is one topic.** The documents were written so that each `##` section answers one kind of question on its own. Cutting at headings keeps a whole procedure together. A fixed-size splitter (for example every 300 tokens) would cut numbered steps like "how to reset your password" in the middle, and could mix the end of one topic with the start of the next.
+2. **The title prefix gives context.** A section called *"If your account is locked"* doesn't say *what* is locked. Adding *"Password Reset and Account Unlock >"* puts the words "password" and "account" in the chunk, which helps the embeddings and especially BM25.
+3. **No overlap is needed.** Overlap repairs the damage when text is cut in random places. Because we only cut at headings, nothing is cut mid-thought.
+4. **The chunks fit the models.** At most 320 tokens, every chunk fits easily into the cross-encoder's 512-token input, so the re-ranker reads every chunk whole. The 5 chunks sent to the LLM add up to only about 750 tokens, which keeps answers fast and cheap.
+5. **Citations are precise.** Each chunk maps to one named section, so a source like `hr/leave_policy.md › Sick leave` points the employee to the exact place.
+6. **Domain filtering.** The `domain` field lets the IT agent search only `it` + `general`, and the HR agent only `hr`, `onboarding`, `payroll` + `general`.
+
+**The evidence:** the expected document is ranked first for all 40 answerable test questions (hit@1 = 1.00, see below).
+
+**The trade-off:** a broad question such as *"What are the leave policies?"* sees only the top 5 sections, so the overview can leave out some leave types (for example parental leave). The employee can then ask about those directly.
 
 ## Evaluation
 
