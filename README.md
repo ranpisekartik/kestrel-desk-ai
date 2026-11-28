@@ -158,15 +158,15 @@ The documents mix three kinds of content, so the agent is tested on more than lo
 
 ## Evaluation
 
-[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) holds **47 test questions**:
-- **36 answerable questions:** 14 factual, 10 procedural and 12 that require applying a policy. Each has its expected source document and a reference answer.
+[`data/eval/golden_qa.jsonl`](data/eval/golden_qa.jsonl) holds **51 test questions**:
+- **40 answerable questions:** 14 factual, 10 procedural, 12 that require applying a policy, and 4 broad overview questions (for example "What are the leave policies?"). Each has its expected source document and a reference answer.
 - **11 unanswerable questions:** 5 missing topics and 6 near misses.
 
 The test set was written **before** any retrieval code, so the pipeline is tuned against it rather than the other way round.
 
 Run the evaluation with `python scripts/run_eval.py`. Detailed per-question results are saved to [`data/eval/last_run.json`](data/eval/last_run.json).
 
-### Retrieval (hybrid search + re-ranker, 36 answerable questions)
+### Retrieval (hybrid search + re-ranker, 40 answerable questions)
 
 | Metric | Result |
 |---|---|
@@ -183,8 +183,8 @@ The agent escalates when the best score is below a threshold. **Accuracy** count
 
 | Signal | Best threshold | Accuracy | Gaps caught | Answerable wrongly escalated |
 |---|---|---|---|---|
-| **Re-ranker score** | 0.3 | **95.7%** | 9 / 11 | 0 |
-| Dense similarity | 0.45 | 87.2% | 5 / 11 | 0 |
+| **Re-ranker score** | 0.3 | **96.1%** | 9 / 11 | 0 |
+| Dense similarity | 0.45 | 88.2% | 5 / 11 | 0 |
 
 The re-ranker score separates answerable questions from gaps much better than the dense similarity. The dense similarity measures "similar topic", so near misses like a sabbatical question still score high against the leave policy.
 
@@ -200,13 +200,14 @@ Both are near misses. They're the reason for the third escalation layer, where t
 
 | | Accuracy | Gaps caught | Answerable wrongly escalated |
 |---|---|---|---|
-| Re-rank threshold only | 95.7% | 9 / 11 | 0 |
-| **All three layers** | **97.9%** | **11 / 11** | 1 |
+| Re-rank threshold only | 96.1% | 9 / 11 | 0 |
+| **All three layers** | **98.0%** | **11 / 11** | 1 |
 
 - **Escalations by layer:** 9 by the re-rank threshold, and 3 by the LLM check. Those 3 are the two near misses above, plus one answerable question.
 - **The one wrongly escalated question:** *"I joined in February. Will I get a performance rating this year?"* The LLM was cautious about whether "this year" means the calendar or the financial year. Escalating to a human is the safe failure mode, so the prompt was not tuned further to pass this one question.
 - **Prompt fix during development:** the first prompt told the model not to "stretch a related policy". It escalated four "Can I…?" questions whose correct answer was "No" (applying a written rule to the employee's case). The prompt now says that applying a rule and answering "No" both count as answerable. It still says that a document on a *related* topic doesn't count. All six near misses were re-tested and are still escalated.
-- **Manual check:** every one of the 35 generated answers was checked against the source documents, and none contained invented facts.
+- **Manual check:** every one of the generated answers in the first full run (35) was checked against the source documents, and none contained invented facts.
+- **Second prompt fix, found by manual testing:** broad questions like "What are the leave policies?" were escalated, because the model treated an overview as "not the specific thing asked". The prompt now asks for a short bullet-point overview when the documents describe the topic. Four overview questions were added to the eval set so this stays tested; all six near misses are still escalated.
 
 *Automated answer-quality metrics (faithfulness, answer relevance with Ragas): TBD.*
 

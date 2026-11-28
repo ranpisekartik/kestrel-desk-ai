@@ -16,6 +16,7 @@
 import math
 
 from sentence_transformers import CrossEncoder
+from transformers.utils import logging as transformers_logging
 
 from kestreldesk.rag.hybrid_search import hybrid_search
 
@@ -33,11 +34,25 @@ loaded_model = None
 
 
 def get_reranker_model():
-    """Load the cross-encoder model (only the first time) and return it."""
+    """
+    Load the cross-encoder model (only the first time) and return it.
+
+    The first time ever, the model is downloaded from Hugging Face. After that
+    it is in the local cache, so we load it from there with local_files_only=True.
+    That way we don't contact Hugging Face on every start (which caused the
+    "unauthenticated requests to the HF Hub" warning).
+    """
     global loaded_model
 
     if loaded_model is None:
-        loaded_model = CrossEncoder(RERANKER_MODEL_NAME)
+        # Hide the "Loading weights: 100%" progress bar
+        transformers_logging.disable_progress_bar()
+
+        try:
+            loaded_model = CrossEncoder(RERANKER_MODEL_NAME, local_files_only=True)
+        except Exception:
+            # Not downloaded yet (first run on this computer): download it now
+            loaded_model = CrossEncoder(RERANKER_MODEL_NAME)
 
     return loaded_model
 
