@@ -19,6 +19,7 @@
 import json
 
 from openai import OpenAI
+from openai.types.shared_params import ResponseFormatJSONSchema
 
 from kestreldesk.config import get_settings
 from kestreldesk.rag.reranker import retrieve
@@ -49,7 +50,11 @@ Rules:
 
 # The exact shape we want back from the LLM. With "strict": True, OpenAI
 # makes sure the reply always has these three fields and nothing else.
-ANSWER_FORMAT = {
+#
+# ": ResponseFormatJSONSchema" tells the editor (Pylance) which kind of
+# dictionary this is, so it can check it matches what OpenAI expects.
+# Python itself ignores it when the code runs.
+ANSWER_FORMAT: ResponseFormatJSONSchema = {
     "type": "json_schema",
     "json_schema": {
         "name": "kb_answer",
@@ -146,11 +151,14 @@ def answer_from_results(question, results):
     user_message = build_user_message(question, chunks_to_use)
     reply_text = ask_llm(SYSTEM_PROMPT, user_message)
 
+    # The API can return no text at all (None), for example on a refusal
+    if reply_text is None:
+        return make_reply(True, "bad_llm_output", "", [], top_score)
+
     # The reply should be JSON. If it isn't, we can't trust it, so escalate.
-    # (TypeError happens if the reply is None instead of text)
     try:
         llm_reply = json.loads(reply_text)
-    except (json.JSONDecodeError, TypeError):
+    except json.JSONDecodeError:
         return make_reply(True, "bad_llm_output", "", [], top_score)
 
     # It must be a JSON object (a dictionary), not e.g. a number or a list
