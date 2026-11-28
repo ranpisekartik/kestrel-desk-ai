@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     # OpenAI
     openai_api_key: SecretStr
     llm_model: str = "gpt-4o-mini"
+    # Used only if the main model keeps failing (see agents/llm.py and rag/answerer.py)
+    fallback_llm_model: str = "gpt-4.1-mini"
     embedding_model: str = "text-embedding-3-small"
 
     # Jira Cloud

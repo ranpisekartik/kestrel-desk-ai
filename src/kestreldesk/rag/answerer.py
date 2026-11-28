@@ -18,7 +18,8 @@
 
 import json
 
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
+from openai.types.chat import ChatCompletionMessageParam
 from openai.types.shared_params import ResponseFormatJSONSchema
 
 from kestreldesk.config import get_settings
@@ -102,19 +103,38 @@ def ask_llm(system_prompt, user_message):
     Send the prompt to OpenAI and return the reply text (a JSON string).
 
     This is a separate function so the tests can replace it with a fake one.
+
+    Retries: the OpenAI client already retries failed requests (max_retries=2).
+    Fallback: if the main model still fails, we try the fallback model once.
+    If that fails too, the error is raised and the caller shows a polite message.
     """
     settings = get_settings()
-    client = OpenAI(api_key=settings.openai_api_key.get_secret_value())
-
-    response = client.chat.completions.create(
-        model=settings.llm_model,
-        temperature=0,
-        response_format=ANSWER_FORMAT,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_message},
-        ],
+    client = OpenAI(
+        api_key=settings.openai_api_key.get_secret_value(),
+        max_retries=2,
+        timeout=30,
     )
+
+    # The type hint tells Pylance these dicts are chat messages (see LEARNING_NOTES)
+    messages: list[ChatCompletionMessageParam] = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_message},
+    ]
+
+    try:
+        response = client.chat.completions.create(
+            model=settings.llm_model,
+            temperature=0,
+            response_format=ANSWER_FORMAT,
+            messages=messages,
+        )
+    except OpenAIError:
+        response = client.chat.completions.create(
+            model=settings.fallback_llm_model,
+            temperature=0,
+            response_format=ANSWER_FORMAT,
+            messages=messages,
+        )
 
     return response.choices[0].message.content
 
