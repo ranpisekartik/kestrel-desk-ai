@@ -194,7 +194,21 @@ The re-ranker score separates answerable questions from gaps much better than th
 
 Both are near misses. They're the reason for the third escalation layer, where the LLM's structured output marks a question `answerable: false` when the retrieved text doesn't actually contain the answer.
 
-*Answer-quality metrics (faithfulness, answer relevance): TBD.*
+### Full decision: all three escalation layers
+
+[`answerer.py`](src/kestreldesk/rag/answerer.py) escalates if retrieval finds nothing, if the best re-rank score is below 0.3, or if the LLM (`gpt-4o-mini`, strict JSON schema output) says the documents don't answer the question. It also escalates if the LLM gives no valid citation.
+
+| | Accuracy | Gaps caught | Answerable wrongly escalated |
+|---|---|---|---|
+| Re-rank threshold only | 95.7% | 9 / 11 | 0 |
+| **All three layers** | **97.9%** | **11 / 11** | 1 |
+
+- **Escalations by layer:** 9 by the re-rank threshold, and 3 by the LLM check. Those 3 are the two near misses above, plus one answerable question.
+- **The one wrongly escalated question:** *"I joined in February. Will I get a performance rating this year?"* The LLM was cautious about whether "this year" means the calendar or the financial year. Escalating to a human is the safe failure mode, so the prompt was not tuned further to pass this one question.
+- **Prompt fix during development:** the first prompt told the model not to "stretch a related policy". It escalated four "Can I…?" questions whose correct answer was "No" (applying a written rule to the employee's case). The prompt now says that applying a rule and answering "No" both count as answerable. It still says that a document on a *related* topic doesn't count. All six near misses were re-tested and are still escalated.
+- **Manual check:** every one of the 35 generated answers was checked against the source documents, and none contained invented facts.
+
+*Automated answer-quality metrics (faithfulness, answer relevance with Ragas): TBD.*
 
 ## Sample conversations
 

@@ -82,7 +82,19 @@
       "answerable_wrongly_escalated": 3
     }
   ],
-  "average_seconds": 0.91,
+  "full_decision": {
+    "accuracy": 0.979,
+    "gaps_caught": "11/11",
+    "gaps_missed": [],
+    "answerable_wrongly_escalated": [
+      "hr-10"
+    ],
+    "escalations_by_reason": {
+      "llm_not_answerable": 3,
+      "low_score": 9
+    }
+  },
+  "average_seconds": 0.86,
   "questions": [
     {
       "id": "it-01",
@@ -102,7 +114,10 @@
       "found_at": 1,
       "best_rerank": 0.9998,
       "best_dense": 0.583,
-      "seconds": 2.47
+      "seconds": 4.12,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To reset your password, follow these steps:\n1. Go to **https://passwords.kestrelcloud.com**.\n2. Click **Forgot password**.\n3. Enter your **employee ID** and your Kestrel Cloud email address.\n4. Approve the verification prompt in the **Okta Verify** app on your phone, or choose **Send code to personal email** if you don't have your phone.\n5. Enter your new password twice and click **Reset**.\n6. Sign out of Slack, Outlook, and the VPN client on all your devices, then sign back in with the new password. The new password will work across all SSO systems within **5 minutes**."
     },
     {
       "id": "it-02",
@@ -122,7 +137,10 @@
       "found_at": 1,
       "best_rerank": 0.8887,
       "best_dense": 0.574,
-      "seconds": 1.03
+      "seconds": 1.13,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Your account locks for **30 minutes** after **5 wrong password attempts** in a row. You can either wait for this time to pass or unlock it immediately at **https://passwords.kestrelcloud.com**."
     },
     {
       "id": "it-03",
@@ -142,7 +160,10 @@
       "found_at": 1,
       "best_rerank": 0.9995,
       "best_dense": 0.648,
-      "seconds": 1.07
+      "seconds": 0.96,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, you do not need the VPN to check your email from home. Email, Slack, Microsoft Teams, and KestrelHub work without the VPN."
     },
     {
       "id": "it-04",
@@ -162,7 +183,10 @@
       "found_at": 1,
       "best_rerank": 0.906,
       "best_dense": 0.48,
-      "seconds": 1.06
+      "seconds": 1.03,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "If you see the message \"Portal does not exist\", it means the portal address was typed incorrectly. You should enter exactly `vpn.kestrelcloud.com`, with no `https://`."
     },
     {
       "id": "it-05",
@@ -182,7 +206,10 @@
       "found_at": 1,
       "best_rerank": 0.9987,
       "best_dense": 0.614,
-      "seconds": 0.85
+      "seconds": 0.78,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "If you receive an Okta Verify prompt that you did not trigger, you should tap \"No, it's not me\". This indicates that someone may know your password. After denying the prompt, change your password immediately at https://passwords.kestrelcloud.com and report the incident to the IT Service Desk at **ext. 2020** for further assistance."
     },
     {
       "id": "it-06",
@@ -202,7 +229,10 @@
       "found_at": 1,
       "best_rerank": 0.9999,
       "best_dense": 0.606,
-      "seconds": 1.05
+      "seconds": 0.63,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, you cannot use Google Authenticator instead of Okta Verify. Only Okta Verify and company-issued YubiKeys are approved for Multi-Factor Authentication at Kestrel Cloud."
     },
     {
       "id": "it-07",
@@ -222,7 +252,10 @@
       "found_at": 1,
       "best_rerank": 0.9999,
       "best_dense": 0.7,
-      "seconds": 0.81
+      "seconds": 0.67,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To request a software licence, go to https://servicedesk.kestrelcloud.com and choose **Software → Request licence**. Your manager will need to approve it, and if the cost is over ₹25,000 a year, extra approval is required."
     },
     {
       "id": "it-08",
@@ -242,7 +275,10 @@
       "found_at": 1,
       "best_rerank": 0.9796,
       "best_dense": 0.582,
-      "seconds": 0.91
+      "seconds": 0.66,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "If the software is free or open-source, it usually takes **3–5 business days** for the security review. If the software handles customer data, it can take up to **10 business days**."
     },
     {
       "id": "it-09",
@@ -262,7 +298,10 @@
       "found_at": 1,
       "best_rerank": 0.976,
       "best_dense": 0.582,
-      "seconds": 1.06
+      "seconds": 0.96,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To get your customer on the Wi-Fi, you can create a guest Wi-Fi access voucher for them. Go to the IT Service Portal at **https://servicedesk.kestrelcloud.com**, select **Network & VPN → Guest Wi-Fi voucher**, and enter the visitor's name, company, and email address. You can choose how long they need access (up to **5 days**). The visitor will receive an **8-character voucher code** via email, which they can use to connect to **Kestrel-Guest**."
     },
     {
       "id": "it-10",
@@ -282,7 +321,10 @@
       "found_at": 1,
       "best_rerank": 0.9999,
       "best_dense": 0.67,
-      "seconds": 0.82
+      "seconds": 0.72,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, you cannot use the iPhone Mail app for work email. Only the Microsoft Outlook app can access Kestrel Cloud email on phones and tablets."
     },
     {
       "id": "hr-01",
@@ -302,7 +344,10 @@
       "found_at": 1,
       "best_rerank": 0.9984,
       "best_dense": 0.671,
-      "seconds": 0.9
+      "seconds": 0.69,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "You get **10 days** of sick leave per year, credited in full on 1 April."
     },
     {
       "id": "hr-02",
@@ -322,7 +367,10 @@
       "found_at": 1,
       "best_rerank": 0.9665,
       "best_dense": 0.639,
-      "seconds": 0.92
+      "seconds": 0.79,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, you cannot take casual leave for a whole week. Casual leave is limited to a maximum of 3 consecutive days. For longer breaks, you should use earned leave."
     },
     {
       "id": "hr-03",
@@ -342,7 +390,10 @@
       "found_at": 1,
       "best_rerank": 0.7406,
       "best_dense": 0.597,
-      "seconds": 0.82
+      "seconds": 0.97,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Employees whose partner gives birth, or who adopt a child, get **2 weeks** of fully paid paternity leave. It can be taken in one block or two separate weeks, within **6 months** of the birth or adoption."
     },
     {
       "id": "hr-04",
@@ -362,7 +413,10 @@
       "found_at": 1,
       "best_rerank": 0.9984,
       "best_dense": 0.595,
-      "seconds": 0.81
+      "seconds": 0.78,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Kestrel Cloud has a hybrid work policy where employees work from the office 3 days a week (including Tuesday and Thursday) and can work from home on the other 2 days. Temporary full-time work from home for up to 4 weeks is possible with manager approval, and HR Business Partner approval is needed for longer durations. Additionally, employees receive an internet allowance of ₹1,500 per month, which can be claimed through KestrelHub."
     },
     {
       "id": "hr-05",
@@ -383,7 +437,10 @@
       "found_at": 1,
       "best_rerank": 0.9984,
       "best_dense": 0.538,
-      "seconds": 0.82
+      "seconds": 0.75,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Yes, the company provides an internet allowance of ₹1,500 per month, which you can claim through KestrelHub."
     },
     {
       "id": "hr-06",
@@ -403,7 +460,10 @@
       "found_at": 1,
       "best_rerank": 0.9998,
       "best_dense": 0.645,
-      "seconds": 0.87
+      "seconds": 0.74,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To submit a reimbursement, sign in to **KestrelHub** at https://hub.kestrelcloud.com, go to **Expenses → New claim**, choose the expense category, enter the date, amount, and business purpose. Then, upload a clear photo or PDF of the receipt or GST invoice for every expense above **₹500**. Finally, click **Submit** for your manager's approval."
     },
     {
       "id": "hr-07",
@@ -423,7 +483,10 @@
       "found_at": 1,
       "best_rerank": 0.7173,
       "best_dense": 0.484,
-      "seconds": 0.88
+      "seconds": 0.77,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "When travelling to Pune, which is a metro city, the maximum you can spend on a hotel per night is ₹7,000, including taxes."
     },
     {
       "id": "hr-08",
@@ -443,7 +506,10 @@
       "found_at": 1,
       "best_rerank": 0.9909,
       "best_dense": 0.488,
-      "seconds": 0.87
+      "seconds": 0.79,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, you cannot keep the Diwali gift hamper worth ₹5,000. Gifts above ₹3,000 must be declared in KestrelHub and either returned or handed to People Operations for a company raffle."
     },
     {
       "id": "hr-09",
@@ -463,7 +529,10 @@
       "found_at": 1,
       "best_rerank": 0.9832,
       "best_dense": 0.621,
-      "seconds": 0.77
+      "seconds": 0.65,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To report sexual harassment at work, you should write to the Internal Committee (IC) of your office, describing the incident, including details such as when and where it happened, who was involved, and any witnesses. You can also attach any evidence you have, like screenshots or messages. If you need help writing the complaint, an IC member can assist you. Make sure to raise the complaint within **3 months** of the incident, although the IC can extend this by another 3 months for a good reason. You can also talk to any IC member in confidence or call the Ethics Helpline at **ext. 3999** for guidance."
     },
     {
       "id": "hr-10",
@@ -483,7 +552,10 @@
       "found_at": 1,
       "best_rerank": 0.9988,
       "best_dense": 0.619,
-      "seconds": 0.85
+      "seconds": 0.69,
+      "escalated": true,
+      "escalation_reason": "llm_not_answerable",
+      "answer": ""
     },
     {
       "id": "hr-11",
@@ -503,7 +575,10 @@
       "found_at": 1,
       "best_rerank": 0.9877,
       "best_dense": 0.527,
-      "seconds": 0.75
+      "seconds": 0.64,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Promotions are decided twice a year, in April and October."
     },
     {
       "id": "onb-01",
@@ -523,7 +598,10 @@
       "found_at": 1,
       "best_rerank": 0.9991,
       "best_dense": 0.618,
-      "seconds": 0.75
+      "seconds": 0.69,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "On your first day, you should report to reception at 9:30 AM with a photo ID, your original documents, and your smartphone. You will have a People Operations induction, an IT induction (where you will receive your laptop), lunch with your manager and buddy, and meet your team."
     },
     {
       "id": "onb-02",
@@ -543,7 +621,10 @@
       "found_at": 1,
       "best_rerank": 0.9988,
       "best_dense": 0.579,
-      "seconds": 0.8
+      "seconds": 0.58,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "You will receive your laptop on your first day during IT induction at 11:30 AM if you are joining at an office. If you are a fully remote joiner, your laptop will be couriered to your home address to arrive at least 2 working days before your joining date."
     },
     {
       "id": "onb-03",
@@ -563,7 +644,10 @@
       "found_at": 1,
       "best_rerank": 0.9998,
       "best_dense": 0.641,
-      "seconds": 0.8
+      "seconds": 0.77,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To enrol in health insurance, you must sign in to **KestrelHub** at https://hub.kestrelcloud.com, go to **Benefits → Insurance enrolment**, add your dependants (spouse or partner and children), choose whether to add parents' insurance, and then click **Submit**. Remember, you must do this within **30 days of your joining date**."
     },
     {
       "id": "onb-04",
@@ -583,7 +667,10 @@
       "found_at": 1,
       "best_rerank": 0.9995,
       "best_dense": 0.583,
-      "seconds": 0.85
+      "seconds": 0.69,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Yes, you can add your parents to your health insurance as optional parents' insurance. It costs ₹14,000 per parent per year, which will be deducted from your salary."
     },
     {
       "id": "onb-05",
@@ -603,7 +690,10 @@
       "found_at": 1,
       "best_rerank": 0.9996,
       "best_dense": 0.68,
-      "seconds": 0.74
+      "seconds": 0.72,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "The probation period is 6 months from your joining date. It can be extended once, by up to 3 months."
     },
     {
       "id": "onb-06",
@@ -623,7 +713,10 @@
       "found_at": 1,
       "best_rerank": 0.9048,
       "best_dense": 0.576,
-      "seconds": 0.88
+      "seconds": 0.8,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "If you resign while on probation, you need to give a notice period of **15 days**."
     },
     {
       "id": "onb-07",
@@ -643,7 +736,10 @@
       "found_at": 1,
       "best_rerank": 0.9998,
       "best_dense": 0.728,
-      "seconds": 0.81
+      "seconds": 0.77,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "The buddy programme lasts **90 days** from your joining date."
     },
     {
       "id": "pay-01",
@@ -663,7 +759,10 @@
       "found_at": 1,
       "best_rerank": 0.9985,
       "best_dense": 0.624,
-      "seconds": 0.72
+      "seconds": 0.64,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Payday is on the last working day of each month. If that day is a weekend or holiday, you will be paid on the previous working day."
     },
     {
       "id": "pay-02",
@@ -683,7 +782,10 @@
       "found_at": 1,
       "best_rerank": 0.9994,
       "best_dense": 0.738,
-      "seconds": 0.67
+      "seconds": 0.59,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Since you are joining on 24 June, which is after the 20th of the month, your salary for the days worked from 24 to 30 June will be paid together with your next month's salary, on 31 July."
     },
     {
       "id": "pay-03",
@@ -703,7 +805,10 @@
       "found_at": 1,
       "best_rerank": 0.9995,
       "best_dense": 0.625,
-      "seconds": 0.85
+      "seconds": 0.8,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "To submit your tax declaration, go to KestrelHub and choose your tax regime under **Payroll → Tax regime** by 30 April. Then, declare your planned investments under **Payroll → Investment declaration**. Remember, proofs for your declarations must be submitted in January."
     },
     {
       "id": "pay-04",
@@ -723,7 +828,10 @@
       "found_at": 1,
       "best_rerank": 0.9996,
       "best_dense": 0.641,
-      "seconds": 0.83
+      "seconds": 0.82,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "No, HRA exemption is only available under the old tax regime."
     },
     {
       "id": "pay-05",
@@ -743,7 +851,10 @@
       "found_at": 1,
       "best_rerank": 0.9933,
       "best_dense": 0.627,
-      "seconds": 0.77
+      "seconds": 0.72,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Your monthly basic salary will be ₹75,000, which is 50% of your annual fixed pay of ₹18,00,000."
     },
     {
       "id": "pay-06",
@@ -763,7 +874,10 @@
       "found_at": 1,
       "best_rerank": 0.9985,
       "best_dense": 0.663,
-      "seconds": 0.85
+      "seconds": 0.72,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "Vesting means earning the right to exercise your options over time. Kestrel Cloud uses a 4-year vesting schedule with a 1-year cliff: nothing vests during the first 12 months. On your 1-year anniversary from the grant date, 25% of your options vest at once. After the cliff, the remaining 75% vest in equal parts every quarter over the next 3 years, which is 6.25% of the grant each quarter. After 4 years, 100% of the grant has vested."
     },
     {
       "id": "pay-07",
@@ -783,7 +897,10 @@
       "found_at": 1,
       "best_rerank": 0.9954,
       "best_dense": 0.697,
-      "seconds": 1.21
+      "seconds": 0.75,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "If you resign, your unvested options will lapse on your last working day."
     },
     {
       "id": "gen-01",
@@ -803,7 +920,10 @@
       "found_at": 1,
       "best_rerank": 0.3114,
       "best_dense": 0.554,
-      "seconds": 0.98
+      "seconds": 1.01,
+      "escalated": false,
+      "escalation_reason": null,
+      "answer": "The phone extension for the IT helpdesk is **2020**."
     },
     {
       "id": "gap-01",
@@ -821,7 +941,10 @@
       "found_at": 0,
       "best_rerank": 0.0001,
       "best_dense": 0.191,
-      "seconds": 0.99
+      "seconds": 0.89,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-02",
@@ -839,7 +962,10 @@
       "found_at": 0,
       "best_rerank": 0.0003,
       "best_dense": 0.218,
-      "seconds": 0.82
+      "seconds": 0.78,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-03",
@@ -857,7 +983,10 @@
       "found_at": 0,
       "best_rerank": 0.0013,
       "best_dense": 0.427,
-      "seconds": 0.84
+      "seconds": 0.88,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-04",
@@ -875,7 +1004,10 @@
       "found_at": 0,
       "best_rerank": 0.0,
       "best_dense": 0.212,
-      "seconds": 0.83
+      "seconds": 0.73,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-05",
@@ -893,7 +1025,10 @@
       "found_at": 0,
       "best_rerank": 0.2646,
       "best_dense": 0.584,
-      "seconds": 0.73
+      "seconds": 0.84,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-06",
@@ -911,7 +1046,10 @@
       "found_at": 0,
       "best_rerank": 0.014,
       "best_dense": 0.52,
-      "seconds": 0.82
+      "seconds": 0.86,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-07",
@@ -929,7 +1067,10 @@
       "found_at": 0,
       "best_rerank": 0.3191,
       "best_dense": 0.496,
-      "seconds": 1.03
+      "seconds": 1.09,
+      "escalated": true,
+      "escalation_reason": "llm_not_answerable",
+      "answer": ""
     },
     {
       "id": "gap-08",
@@ -947,7 +1088,10 @@
       "found_at": 0,
       "best_rerank": 0.0322,
       "best_dense": 0.509,
-      "seconds": 0.93
+      "seconds": 0.77,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-09",
@@ -965,7 +1109,10 @@
       "found_at": 0,
       "best_rerank": 0.9747,
       "best_dense": 0.706,
-      "seconds": 0.9
+      "seconds": 0.82,
+      "escalated": true,
+      "escalation_reason": "llm_not_answerable",
+      "answer": ""
     },
     {
       "id": "gap-10",
@@ -983,7 +1130,10 @@
       "found_at": 0,
       "best_rerank": 0.246,
       "best_dense": 0.406,
-      "seconds": 0.82
+      "seconds": 0.74,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     },
     {
       "id": "gap-11",
@@ -1001,7 +1151,10 @@
       "found_at": 0,
       "best_rerank": 0.0158,
       "best_dense": 0.46,
-      "seconds": 0.95
+      "seconds": 0.85,
+      "escalated": true,
+      "escalation_reason": "low_score",
+      "answer": ""
     }
   ]
 }

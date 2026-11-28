@@ -18,6 +18,7 @@ import json
 import time
 
 from kestreldesk.config import PROJECT_ROOT
+from kestreldesk.rag.answerer import answer_from_results
 from kestreldesk.rag.reranker import retrieve
 
 
@@ -88,6 +89,10 @@ def run_one_question(question_row):
             found_at = position + 1
             break
 
+    # The full decision: all three escalation layers (this may call the LLM).
+    # We reuse the results we already have, so we don't search twice.
+    reply = answer_from_results(question_row["question"], results)
+
     return {
         "id": question_row["id"],
         "question": question_row["question"],
@@ -99,6 +104,9 @@ def run_one_question(question_row):
         "best_rerank": best_rerank,
         "best_dense": best_dense,
         "seconds": round(seconds, 2),
+        "escalated": reply["escalate"],
+        "escalation_reason": reply["reason"],
+        "answer": reply["answer"],
     }
 
 
@@ -174,6 +182,49 @@ def escalation_report(rows, score_name, thresholds):
     return reports
 
 
+def final_decision_report(rows):
+    """
+    How good is the FULL decision (all three layers, including the LLM)?
+
+    Correct = answerable questions are answered, gaps are escalated.
+    Also counts which layer made each escalation.
+    """
+    correct = 0
+    gaps_total = 0
+    gaps_caught = 0
+    answerable_escalated = []
+    gaps_missed = []
+    reasons = {}
+
+    for row in rows:
+        if row["escalated"]:
+            reason = row["escalation_reason"]
+            if reason not in reasons:
+                reasons[reason] = 0
+            reasons[reason] = reasons[reason] + 1
+
+        if row["answerable"]:
+            if row["escalated"]:
+                answerable_escalated.append(row["id"])
+            else:
+                correct = correct + 1
+        else:
+            gaps_total = gaps_total + 1
+            if row["escalated"]:
+                gaps_caught = gaps_caught + 1
+                correct = correct + 1
+            else:
+                gaps_missed.append(row["id"])
+
+    return {
+        "accuracy": round(correct / len(rows), 3),
+        "gaps_caught": str(gaps_caught) + "/" + str(gaps_total),
+        "gaps_missed": gaps_missed,
+        "answerable_wrongly_escalated": answerable_escalated,
+        "escalations_by_reason": reasons,
+    }
+
+
 def print_escalation_table(title, reports):
     print()
     print(title)
@@ -205,11 +256,17 @@ def main():
         else:
             status = "gap (" + row["gap_type"] + ")"
 
+        if row["escalated"]:
+            decision = "ESCALATE (" + row["escalation_reason"] + ")"
+        else:
+            decision = "ANSWER"
+
         print(
             row["id"].ljust(7),
             "rerank", str(row["best_rerank"]).ljust(7),
             "dense", str(row["best_dense"]).ljust(6),
-            status,
+            status.ljust(22),
+            decision,
         )
 
     # ---- Retrieval ----
@@ -228,18 +285,28 @@ def main():
     print_escalation_table("ESCALATION using the re-rank score", rerank_reports)
     print_escalation_table("ESCALATION using the dense similarity (for comparison)", dense_reports)
 
+    # ---- Full decision (all three layers) ----
+    final = final_decision_report(rows)
+    print()
+    print("FULL DECISION (no results + re-rank threshold + LLM check)")
+    print("  accuracy:", final["accuracy"])
+    print("  gaps caught:", final["gaps_caught"], " missed:", final["gaps_missed"])
+    print("  answerable questions wrongly escalated:", final["answerable_wrongly_escalated"])
+    print("  escalations by reason:", final["escalations_by_reason"])
+
     # ---- Speed ----
     total_seconds = 0
     for row in rows:
         total_seconds = total_seconds + row["seconds"]
     print()
-    print("Average seconds per question:", round(total_seconds / len(rows), 2))
+    print("Average retrieval seconds per question:", round(total_seconds / len(rows), 2))
 
     # ---- Save everything so we can look at it later ----
     output = {
         "retrieval": retrieval,
         "escalation_rerank": rerank_reports,
         "escalation_dense": dense_reports,
+        "full_decision": final,
         "average_seconds": round(total_seconds / len(rows), 2),
         "questions": rows,
     }
