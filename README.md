@@ -12,6 +12,23 @@ It acts as first-line support for employees and handles three kinds of request:
 
 ---
 
+## Demo video
+
+▶️ **Watch the demo:** *https://drive.google.com/file/d/1jIbX30RHE3qU-IzE9jvcQUFdJIfY1xQ-/view?usp=drive_link*
+
+The video shows all three flows running against the real knowledge base and a real Jira project:
+
+1. **Introduction:** what KestrelDesk AI is.
+2. **Flow A, knowledge-base answer:** a question answered from the policy documents, with citations.
+3. **Conversation context:** follow-up questions, and the IT and HR sub-agents.
+4. **Doesn't make things up:** a question the documents don't cover gets escalated.
+5. **Flow B, ticket creation:** escalation to a Jira ticket, with explicit confirmation.
+6. **Flow C, ticket status:** an employee with several tickets, including the latest comments.
+7. **No tickets found:** an employee with no tickets.
+8. **Out of scope:** an unrelated request, handled politely.
+
+---
+
 ## Architecture
 
 ### Agent graph (LangGraph)
