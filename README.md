@@ -161,6 +161,7 @@ kestrel-desk-ai/
 │   └── run_eval.py          # Retrieval + escalation evaluation
 ├── tests/                   # pytest (APIs are faked; live tests are optional)
 ├── .env.example
+├── LICENSE
 ├── pyproject.toml
 └── README.md
 ```
@@ -393,3 +394,9 @@ Both are near misses. They're the reason for the third escalation layer, where t
 ## Sample conversations
 
 *TBD*. This section will show example transcripts of the three flows: a knowledge-base answer, ticket creation and a ticket status check.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
+
+Kestrel Cloud is a fictional company. All knowledge-base documents, employees and tickets in this repository are made up for the capstone.

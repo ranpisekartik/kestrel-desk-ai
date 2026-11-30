@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "kestrel-desk-ai"
 version = "0.0.1"
 description = "KestrelDesk AI: a multi-agent IT & HR help desk for Kestrel Cloud"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     # LLM + orchestration
